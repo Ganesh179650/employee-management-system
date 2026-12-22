@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { DEPARTMENTS } from "@/lib/employee-types";
 import type { Employee } from "@/lib/employee-types";
 import EditEmployeeDialog from "./EditEmployeeDialog";
+import DeleteEmployeeDialog from "./DeleteEmployeeDialog";
 
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
@@ -20,6 +21,7 @@ export default function EmployeeDirectory({ employees }: { employees: Employee[]
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState("");
   const [editing, setEditing] = useState<Employee | null>(null);
+  const [deleting, setDeleting] = useState<Employee | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -140,13 +142,22 @@ export default function EmployeeDirectory({ employees }: { employees: Employee[]
                     {e.joiningDate}
                   </td>
                   <td className="px-4 py-3">
-                    <button
-                      type="button"
-                      onClick={() => setEditing(e)}
-                      className="rounded-lg border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                    >
-                      Edit
-                    </button>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditing(e)}
+                        className="rounded-lg border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeleting(e)}
+                        className="rounded-lg border border-red-300 px-3 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))
@@ -157,6 +168,9 @@ export default function EmployeeDirectory({ employees }: { employees: Employee[]
 
       {editing && (
         <EditEmployeeDialog employee={editing} onClose={() => setEditing(null)} />
+      )}
+      {deleting && (
+        <DeleteEmployeeDialog employee={deleting} onClose={() => setDeleting(null)} />
       )}
     </section>
   );
