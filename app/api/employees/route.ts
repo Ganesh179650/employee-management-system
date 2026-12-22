@@ -1,5 +1,21 @@
 import { NextResponse } from "next/server";
-import { addEmployee, validateEmployee, type EmployeeInput } from "@/lib/employees";
+import {
+  addEmployee,
+  filterEmployees,
+  loadEmployees,
+  validateEmployee,
+  type EmployeeInput,
+} from "@/lib/employees";
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const employees = await loadEmployees();
+  const filtered = filterEmployees(employees, {
+    q: searchParams.get("q") ?? undefined,
+    department: searchParams.get("department") ?? undefined,
+  });
+  return NextResponse.json({ employees: filtered, total: filtered.length });
+}
 
 export async function POST(request: Request) {
   let body: unknown;
