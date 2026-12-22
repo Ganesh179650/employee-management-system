@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { DEPARTMENTS } from "@/lib/employee-types";
 
 interface FieldErrors {
@@ -19,6 +20,7 @@ export default function EmployeeForm() {
   const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const router = useRouter();
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,6 +56,7 @@ export default function EmployeeForm() {
 
       setSuccess(`Employee ${json.employee.id} registered successfully.`);
       form.reset();
+      router.refresh();
     } catch {
       setFormError("Network error. Please try again.");
     } finally {
