@@ -76,6 +76,28 @@ export function validateEmployee(
   };
 }
 
+export interface EmployeeQuery {
+  q?: string;
+  department?: string;
+}
+
+export function filterEmployees(
+  employees: Employee[],
+  query: EmployeeQuery,
+): Employee[] {
+  const q = query.q?.trim().toLowerCase() ?? "";
+  const department = query.department?.trim() ?? "";
+
+  return employees.filter((e) => {
+    if (department && e.department !== department) return false;
+    if (!q) return true;
+    return [e.id, e.name, e.email, e.role, e.department]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+  });
+}
+
 function nextId(employees: Employee[]): string {
   const max = employees.reduce((acc, e) => {
     const n = parseInt(e.id.replace(/\D/g, ""), 10);
