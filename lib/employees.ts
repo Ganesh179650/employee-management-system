@@ -144,3 +144,11 @@ export async function updateEmployee(
   await saveEmployees(employees);
   return { employee };
 }
+
+export async function deleteEmployee(id: string): Promise<boolean> {
+  const employees = await loadEmployees();
+  const next = employees.filter((e) => e.id !== id);
+  if (next.length === employees.length) return false;
+  await saveEmployees(next);
+  return true;
+}

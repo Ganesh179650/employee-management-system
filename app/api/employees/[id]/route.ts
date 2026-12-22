@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { updateEmployee, validateEmployee, type EmployeeInput } from "@/lib/employees";
+import {
+  deleteEmployee,
+  updateEmployee,
+  validateEmployee,
+  type EmployeeInput,
+} from "@/lib/employees";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -33,4 +38,13 @@ export async function PUT(request: Request, context: RouteContext) {
   }
 
   return NextResponse.json({ employee: result.employee });
+}
+
+export async function DELETE(_request: Request, context: RouteContext) {
+  const { id } = await context.params;
+  const deleted = await deleteEmployee(id);
+  if (!deleted) {
+    return NextResponse.json({ error: "Employee not found." }, { status: 404 });
+  }
+  return NextResponse.json({ deleted: true });
 }
