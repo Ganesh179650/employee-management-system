@@ -1,35 +1,10 @@
 import { promises as fs } from "fs";
 import path from "path";
+import { DEPARTMENTS } from "./employee-types";
+import type { Employee, EmployeeInput } from "./employee-types";
 
-export interface Employee {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  department: string;
-  role: string;
-  salary: number;
-  joiningDate: string; // ISO date (YYYY-MM-DD)
-}
-
-export interface EmployeeInput {
-  name: string;
-  email: string;
-  phone: string;
-  department: string;
-  role: string;
-  salary: number;
-  joiningDate: string;
-}
-
-export const DEPARTMENTS = [
-  "Engineering",
-  "HR",
-  "Sales",
-  "Marketing",
-  "Finance",
-  "Operations",
-] as const;
+export { DEPARTMENTS };
+export type { Employee, EmployeeInput };
 
 const DATA_FILE = path.join(process.cwd(), "data", "employees.json");
 
