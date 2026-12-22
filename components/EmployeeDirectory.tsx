@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { DEPARTMENTS } from "@/lib/employee-types";
 import type { Employee } from "@/lib/employee-types";
+import EditEmployeeDialog from "./EditEmployeeDialog";
 
 const inputClass =
   "w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100";
@@ -18,6 +19,7 @@ function formatSalary(salary: number): string {
 export default function EmployeeDirectory({ employees }: { employees: Employee[] }) {
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState("");
+  const [editing, setEditing] = useState<Employee | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -79,12 +81,13 @@ export default function EmployeeDirectory({ employees }: { employees: Employee[]
               <th className="px-4 py-3 font-medium">Role</th>
               <th className="px-4 py-3 font-medium">Salary</th>
               <th className="px-4 py-3 font-medium">Joining Date</th>
+              <th className="px-4 py-3 font-medium">Actions</th>
             </tr>
           </thead>
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-12 text-center">
+                <td colSpan={9} className="px-4 py-12 text-center">
                   <p className="font-medium text-zinc-700 dark:text-zinc-300">
                     {employees.length === 0
                       ? "No employees yet."
@@ -136,12 +139,25 @@ export default function EmployeeDirectory({ employees }: { employees: Employee[]
                   <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">
                     {e.joiningDate}
                   </td>
+                  <td className="px-4 py-3">
+                    <button
+                      type="button"
+                      onClick={() => setEditing(e)}
+                      className="rounded-lg border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                    >
+                      Edit
+                    </button>
+                  </td>
                 </tr>
               ))
             )}
           </tbody>
         </table>
       </div>
+
+      {editing && (
+        <EditEmployeeDialog employee={editing} onClose={() => setEditing(null)} />
+      )}
     </section>
   );
 }

@@ -120,3 +120,27 @@ export async function addEmployee(
   await saveEmployees(employees);
   return { employee };
 }
+
+export async function updateEmployee(
+  id: string,
+  input: EmployeeInput,
+): Promise<{ employee?: Employee; error?: string; fieldErrors?: Record<string, string> }> {
+  const employees = await loadEmployees();
+  const index = employees.findIndex((e) => e.id === id);
+  if (index === -1) return { error: "Employee not found." };
+
+  const duplicate = employees.find(
+    (e) => e.id !== id && e.email.toLowerCase() === input.email.toLowerCase(),
+  );
+  if (duplicate) {
+    return {
+      error: "An employee with this email already exists.",
+      fieldErrors: { email: "Email is already registered." },
+    };
+  }
+
+  const employee: Employee = { id, ...input };
+  employees[index] = employee;
+  await saveEmployees(employees);
+  return { employee };
+}
